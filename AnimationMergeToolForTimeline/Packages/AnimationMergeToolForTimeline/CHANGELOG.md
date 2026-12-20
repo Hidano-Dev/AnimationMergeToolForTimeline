@@ -5,6 +5,15 @@
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に基づいており、
 このプロジェクトは [Semantic Versioning](https://semver.org/spec/v2.0.0.html) に準拠しています。
 
+## [1.3.1] - 2026-02-26
+
+### Fixed
+
+- OverrideTrackのクリップ終了時にベースレイヤーへフォールバックする際、1フレームのブレンドが発生する不具合を修正
+  - `ApplyPartialOverrideWithActiveIntervals`のギャップ境界遷移キー追加処理がアクティブ区間**間**のみを対象としており、最初のアクティブ区間の直前・最後のアクティブ区間の直後に遷移キーが追加されていなかった
+  - Overrideクリップが1つだけの典型的ケースでループが0回実行され、遷移キーが一切追加されないことが原因
+  - アクティブ区間の前後にもベースカーブの遷移キーを追加するよう修正
+
 ## [1.3.0] - 2026-02-20
 
 ### Added
